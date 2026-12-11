@@ -557,7 +557,7 @@ main>:not(:first-child):not(.mrow):not(.foot){animation:rvRise linear both;anima
 <figure class="fig"><div class="ph" style="aspect-ratio:800/612"><img src="assets/c8a608384116b6c1fc73061d36d95331.jpg" alt="Sigma billboard over Highway 101: Build with AI. IT approved."></div><figcaption>Out of home · Build with AI. IT approved. · Highway 101, San Francisco<em>03</em></figcaption></figure>
 </div></div></section>
 <section class="panel " id="events"><div class="ph-row"><p class="eyebrow"><b>13</b>Events</p></div><div class="hgrid"><h2 class="h1">Snowflake Summit 2026.</h2><p class="lead">The public debut at scale: Sigma blue, Advercase, hand-drawn illustration and a top-sponsor booth in San Francisco. Sigma won Best Booth for the first time.</p></div><div style="margin-top:24px"><div class="svid" data-ref="svBoxRef" data-on-click="svToggle" role="button" tabindex="0" data-b-aria-label="svAria">
-<video src="assets/d62ee9359baa2f4225c92909c10ce006.mp4" poster="assets/53fef77733510da39da915deeac1b5ce.jpg" autoplay="" muted="" loop="" playsinline="" preload="auto" data-ref="svVidRef"></video>
+<video src="assets/40d21063dbd1feeb6d3685e8d97f379e.mp4" poster="assets/53fef77733510da39da915deeac1b5ce.jpg" autoplay="" muted="" loop="" playsinline="" preload="auto" data-ref="svVidRef"></video>
 <div class="sv-ui"><span data-b-class="svPill"><span data-if="svMuted" style="display:contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"></path><path d="m23 9-6 6M17 9l6 6"></path></svg></span><span data-if="svOn" style="display:contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg></span><span data-b-text="svLabel"></span></span><button type="button" class="sv-fs" data-on-click="svFull" aria-label="Play full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"></path></svg></button></div>
 </div>
 <p class="sv-cap"><span>Snowflake Summit 2026 · product film shown at the booth</span><em>0:40</em></p></div><div class="ev"><div class="ph m"><img src="assets/45a1308bece241b4d40b4574dbe59b66.jpg" alt=""></div><div class="col"><div class="ph"><img src="assets/17813acf0c42af6b9fc852403b28ca20.jpg" alt=""></div><div class="ph"><img src="assets/1abe2737aac5011ef17c59c9616a9a93.jpg" alt=""></div></div></div><div class="callout"><b>Best Booth 2026</b><p>The Prompt Parlor: ice cream, a live demo and our illustration style.</p></div><div style="margin-top:24px"><div class="hbx" style="width: 100%; background: transparent; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #1c1a17">
@@ -681,7 +681,7 @@ return {ICONS,match,gen,pieces};
           self._svVid = el; if (!el) return;
           el.muted = true; el.defaultMuted = true; el.loop = true; el.playsInline = true;
         el.defaultPlaybackRate = 0.75; el.playbackRate = 0.75; el.preservesPitch = true;
-        el.addEventListener('loadedmetadata', () => { el.playbackRate = 0.75; });
+        el.addEventListener('loadedmetadata', () => { el.playbackRate = self._svOn ? 1 : 0.75; });
           const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
           if (el.readyState >= 2) go(); else el.addEventListener('canplay', go, { once: true });
         },
@@ -690,6 +690,7 @@ return {ICONS,match,gen,pieces};
           const on = !(self.state && self.state.svSound);
           if (on && !self._svHeard) { self._svHeard = true; try { v.currentTime = 0; } catch (e) {} }
           v.muted = !on;
+          self._svOn = on; const r = on ? 1 : 0.75; v.defaultPlaybackRate = r; v.playbackRate = r;
           const p = v.play(); if (p && p.catch) p.catch(() => {});
           self.setState({ svSound: on });
         },
