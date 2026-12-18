@@ -1,0 +1,10 @@
+/* Brand range: It stretches / It sparkles (shared component) */
+@supports (d: path("M0 0")) {
+  .br-sp{animation:brStretch 5.6s cubic-bezier(.65,0,.35,1) infinite}
+  .br-sw{animation:brWord 5.6s linear infinite}
+}
+@keyframes brStretch{0%,16%{d:path("M140 210H280C318.66 210 350 178.66 350 140C350 101.34 318.66 70 280 70C318.66 70 350 38.66 350 0H210C171.34 0 140 31.34 140 70C140 108.66 171.34 140 210 140C171.34 140 140 171.34 140 210Z")}42%,66%{d:path("M0 210H420C458.66 210 490 178.66 490 140C490 101.34 458.66 70 420 70C458.66 70 490 38.66 490 0H70C31.34 0 0 31.34 0 70C0 108.66 31.34 140 70 140C31.34 140 0 171.34 0 210Z")}92%,100%{d:path("M140 210H280C318.66 210 350 178.66 350 140C350 101.34 318.66 70 280 70C318.66 70 350 38.66 350 0H210C171.34 0 140 31.34 140 70C140 108.66 171.34 140 210 140C171.34 140 140 171.34 140 210Z")}}
+@keyframes brWord{0%,34%{opacity:0}42%,66%{opacity:1}74%,100%{opacity:0}}
+.br-spin{transform-box:fill-box;transform-origin:center;animation:brSpin 3.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes brSpin{0%{transform:rotate(0deg) scale(.32)}35%{transform:rotate(90deg) scale(1)}55%{transform:rotate(90deg) scale(1)}85%{transform:rotate(180deg) scale(.32)}100%{transform:rotate(180deg) scale(.32)}}
+@media (prefers-reduced-motion: reduce){.br-sp,.br-sw,.br-spin{animation:none}}
